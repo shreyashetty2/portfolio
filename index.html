@@ -938,7 +938,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
 <span class="tline"><span class="tk-com">// data scientist · ML engineer · management consultant</span></span>
 <span class="tline"><span class="tk-kw">const</span> shreya = <span class="tk-br">{</span></span>
 <span class="tline">  <span class="tk-key">studying</span>: <span class="tk-str">"M.S. Data Science @ Columbia University"</span>,</span>
-<span class="tline">  <span class="tk-key">building</span>: <span class="tk-str">"Agentic AI Marketing Decision Lab × TD Bank"</span>,</span>
+<span class="tline">  <span class="tk-key">capstone</span>: <span class="tk-str">"Agentic AI Marketing Decision Lab × TD Bank"</span>,</span>
 <span class="tline">  <span class="tk-key">summer_2026</span>: <span class="tk-str">"Explainable ML for child-risk prediction @ ACS"</span>,</span>
 <span class="tline">  <span class="tk-key">previously</span>: <span class="tk-br">{</span> <span class="tk-key">at</span>: <span class="tk-str">"GEP Worldwide"</span>, <span class="tk-key">projects</span>: <span class="tk-gold">70</span>, <span class="tk-key">spend</span>: <span class="tk-gold">"$159M"</span>, <span class="tk-key">saved</span>: <span class="tk-gold">"$9.2M"</span> <span class="tk-br">}</span>,</span>
 <span class="tline">  <span class="tk-key">ships</span>: <span class="tk-br">[</span><span class="tk-str">"agentic RAG"</span>, <span class="tk-str">"multi-agent platforms"</span>, <span class="tk-str">"XAI pipelines"</span><span class="tk-br">]</span>,</span>
@@ -974,32 +974,36 @@ details.log[open] .log-list { animation: logIn .4s ease; }
     <ol class="timeline space-y-8">
 
       <!-- TD Bank -->
-      <li id="exp-td" class="tl-item live reveal">
+      <li id="exp-td" class="tl-item reveal">
         <span class="tl-dot" aria-hidden="true"></span>
         <article class="tcard p-5 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div class="mono text-[.66rem] tracking-[.14em] uppercase text-cyan">Sep 2026 – Present</div>
+              <div class="mono text-[.66rem] tracking-[.14em] uppercase text-cyan">Sep 2026 – Dec 2026</div>
               <h3 class="display font-bold text-xl sm:text-2xl mt-1">Capstone Researcher — Agentic AI Marketing Decision Lab</h3>
               <div class="text-pink-soft text-sm mt-1">TD Bank × Columbia University · New York, NY</div>
             </div>
-            <span class="badge b-research"><span class="pulse-dot"></span>Research · Live</span>
+            <span class="badge b-research">Capstone · Completed</span>
           </div>
           <div class="grid md:grid-cols-[.9fr_1.1fr] gap-6 mt-6">
             <div>
               <div class="col-head gold mb-3">▸ Executive Signal</div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="mtile"><div class="v">TD Bank</div><div class="l">Industry partner</div></div>
-                <div class="mtile"><div class="v">In progress</div><div class="l">Capstone status</div></div>
+                <div class="mtile"><div class="v">88%</div><div class="l">Treated buyers who never used the coupon</div></div>
+                <div class="mtile"><div class="v">72.9%</div><div class="l">"Sure things" flagged correctly (top fifth)</div></div>
+                <div class="mtile"><div class="v">33/33</div><div class="l">Live chat eval questions passed</div></div>
               </div>
             </div>
             <div>
               <div class="col-head glow-cyan mb-3">▸ Technical Infrastructure</div>
               <ul class="pipe">
-                <li>Agentic AI decision lab supporting <em>data-driven marketing decisions</em></li>
-                <li>Columbia M.S. Data Science capstone with TD Bank</li>
+                <li>Led <em>Model 3</em>: X-learner uplift model, chosen from 5 causal learners, with propensity-weighted Qini evaluation</li>
+                <li>Built the <em>Decision Lab</em>: Streamlit app with a Gemini chat grounded in model outputs, hosted on Cloud Run</li>
+                <li>AI agents run the modeling lifecycle: data → features → models → evaluation</li>
+                <li>dunnhumby data: 2.6M transactions · 2,500 households · 30 campaigns</li>
               </ul>
-              <div class="chip-row mt-3"><span class="chip">Agentic AI</span><span class="chip">LLMs</span><span class="chip">Marketing Analytics</span><span class="chip">Python</span></div>
+              <div class="chip-row mt-3"><span class="chip">Agentic AI</span><span class="chip">Uplift Modeling</span><span class="chip">Gemini</span><span class="chip">Streamlit</span><span class="chip">Cloud Run</span></div>
             </div>
           </div>
         </article>
@@ -2097,11 +2101,12 @@ details.log[open] .log-list { animation: logIn .4s ease; }
     {
       cat: 'ai', icon: 'fa-bullseye', wide: true,
       title: 'Agentic AI Marketing Decision Lab', sub: 'Data Science Capstone with TD Bank · ENGI E4800',
-      org: 'Columbia University × TD Bank · team of 5', date: 'Sep 2026 – Present',
-      role: 'Led Model 3 (true incremental uplift) end to end; built Feature Agent 2B; Cloud Run deployment groundwork',
+      org: 'Columbia University × TD Bank · team of 5', date: 'Sep – Dec 2026',
+      role: 'Led Model 3 (true incremental uplift) end to end; built the Decision Lab app and its Gemini chat, hosted on Cloud Run; built Feature Agent 2B',
       metric: '26% → 9%', metricLbl: 'incremental lift, low- vs. heavy-spend households: campaigns over-target people who would buy anyway',
       impact: [
-        'End-to-end decision-support prototype: AI agents run the modeling lifecycle (data → features → models → evaluation), and a Decision Lab lets marketers test what-if targeting scenarios explained by an LLM agent.',
+        'Completed end-to-end decision-support system: AI agents run the modeling lifecycle (data → features → models → evaluation), and a hosted Decision Lab lets marketers compare campaigns, test what-if budgets and ask questions in plain English.',
+        'Decision Lab chat (Gemini on Vertex AI) answers only from numbers the models already computed, so the same question always gives the same numbers; it tells marketers who to target and who to avoid for a new campaign.',
         'Uplift finding: campaigns favor the heaviest, most loyal spenders, but low and moderate spenders respond most to being mailed. 88% of treated buyers bought the product without ever redeeming the coupon.',
         'Framed honestly: uplift that adjusts for observed confounders (targeting is non-random), not a randomized causal estimate, and reported with an E-value sensitivity check.'
       ],
@@ -2110,10 +2115,13 @@ details.log[open] .log-list { animation: logIn .4s ease; }
         'Compared 5 causal learners head to head (T-learner, propensity-weighted T, X-learner, doubly-robust/AIPW, entropy balancing) → adopted the X-learner, which corrects for a 12:1 treated-to-control imbalance',
         'Propensity-weighted, within-campaign Qini evaluation with locked hold-out campaigns',
         'Confounder filter drops purchases driven by in-store displays and mailers (36.8M promo rows)',
+        '"Sure things" classifier flags likely-wasted sends: its top fifth is right 72.9% of the time vs. a 53.8% base rate',
+        'Multi-page Streamlit Decision Lab: Compare Campaigns with expected revenue, Campaign Uplift with 15+ filters and six tabs, side chat on every page',
+        'Hosted on Cloud Run behind Google sign-in with data synced from Cloud Storage; 33-question live chat eval passes, 108 tests',
         'Feature Agent 2B: leakage-checked per-model training tables generated from one YAML spec',
         'Evaluation Agent escalates to human review when no rule covers a result instead of guessing'
       ],
-      stack: ['Python', 'scikit-learn', 'Uplift Modeling', 'Causal Inference', 'Multi-Agent', 'Docker', 'Cloud Run'],
+      stack: ['Python', 'scikit-learn', 'Uplift Modeling', 'Causal Inference', 'Multi-Agent', 'Streamlit', 'Gemini / Vertex AI', 'Cloud Run'],
       links: [
         { t: 'GitHub', u: 'https://github.com/shreyashetty2/Agentic-AI-Marketing-Decision-Lab', k: 'gh' }
       ]
@@ -2606,7 +2614,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
     { key: 'build', label: 'Build & Design', color: '#c77dff', glow: 'rgba(199,125,255,.9)' }
   ];
   const CAREER = [
-    { id: 'E1', target: 'exp-td', title: 'Capstone Researcher — Agentic AI Marketing Decision Lab', org: 'TD Bank × Columbia', date: 'Sep 2026 – Present', metric: 'Live', metricLbl: 'agentic AI capstone with TD Bank, in progress' },
+    { id: 'E1', target: 'exp-td', title: 'Capstone Researcher — Agentic AI Marketing Decision Lab', org: 'TD Bank × Columbia', date: 'Sep – Dec 2026', metric: '26%→9%', metricLbl: 'uplift, low- vs. heavy-spend households · Decision Lab on Cloud Run' },
     { id: 'E2', target: 'exp-acs', title: 'Data Science Intern — Predictive Analytics', org: 'ACS', date: 'Jun – Aug 2026', metric: '0.804', metricLbl: 'ROC-AUC on 178K+ cases, beating the production benchmark' },
     { id: 'E3', target: 'exp-gep', title: 'Senior Analyst — Global Delivery', org: 'GEP Worldwide', date: 'Aug 2023 – Jul 2025', metric: '$159M', metricLbl: 'strategic sourcing spend · $9.2M saved' },
     { id: 'E4', target: 'exp-gep-intern', title: 'Data Analyst Intern', org: 'GEP Worldwide', date: 'Feb – Jul 2023', metric: '$35M', metricLbl: 'spend benchmarked across 160+ contracts' }
