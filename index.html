@@ -327,14 +327,14 @@ html.bfly-cursor-on input, html.bfly-cursor-on textarea { cursor: text !importan
 .btn-ghost:hover { border-color: var(--cyan); box-shadow: var(--glow-c); transform: translateY(-2px); }
 
 /* ---------- hero ---------- */
-.hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3.2rem, 9vw, 6.6rem); line-height: .92; letter-spacing: -.02em; }
+.hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, min(8vw, 8.6vh), 5.6rem); line-height: .92; letter-spacing: -.02em; }
 .role-pill {
   font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
   padding: .4rem .85rem; border-radius: 999px; border: 1px solid rgba(240,223,247,.14); color: #cdb7df;
   transition: color .4s, border-color .4s, box-shadow .4s, background .4s;
 }
 .role-pill.on { color: var(--bg); background: var(--cyan); border-color: var(--cyan); box-shadow: var(--glow-c); }
-.hero-bio { font-size: 1.05rem; line-height: 1.8; color: #cdb7df; max-width: 36rem; }
+.hero-bio { font-size: 1.05rem; line-height: 1.65; color: #cdb7df; max-width: 36rem; }
 .hero-bio strong { color: var(--text); font-weight: 700; }
 .kpi { border: 1px solid rgba(255,224,102,.22); background: rgba(255,224,102,.035); border-radius: 12px; padding: .85rem .9rem; transition: border-color .3s, box-shadow .3s, transform .3s; }
 .kpi:hover { border-color: var(--gold); box-shadow: var(--glow-g); transform: translateY(-3px); }
@@ -728,32 +728,29 @@ details.log[open] .log-list { animation: logIn .4s ease; }
   .tline { opacity: 1; transform: none; }
 }
 </style>
-<!-- Google Analytics (GA4): paste the Measurement ID ("G-XXXXXXXXXX") below to turn tracking on -->
+<!-- Google Tag Manager (GA4 is configured inside the GTM container) -->
 <script>
-  window.GA_ID = '';
-  if (window.GA_ID) {
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_ID;
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', window.GA_ID);
-    // one event per click on any link, button or tile, labelled by its text
-    document.addEventListener('click', (e) => {
-      const el = e.target.closest('a, button, [role="button"], .tile, #projGrid > *');
-      if (!el) return;
-      const label = (el.dataset.ga || el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 90);
-      const section = el.closest('section')?.id || 'nav';
-      gtag('event', el.dataset.ga && el.dataset.ga.startsWith('resume') ? 'resume_open' : 'ui_click', {
-        label, section, link_url: el.getAttribute('href') || ''
-      });
-    }, { capture: true });
-  }
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T6LDXZB9');
+  // one dataLayer event per click on a link, button, tile or project card
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('a, button, [role="button"], .tile, #projGrid > *');
+    if (!el) return;
+    const label = (el.dataset.ga || el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 90);
+    window.dataLayer.push({
+      event: (el.dataset.ga || '').startsWith('resume') ? 'resume_open' : 'ui_click',
+      click_label: label,
+      click_section: el.closest('section')?.id || 'nav',
+      click_url: el.getAttribute('href') || ''
+    });
+  }, { capture: true });
 </script>
+<!-- End Google Tag Manager -->
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6LDXZB9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- shared butterfly glyph -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -843,7 +840,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
 <main>
 
 <!-- ================= HERO ================= -->
-<section id="hero" class="flex pt-24 pb-12 lg:pt-24">
+<section id="hero" class="flex pt-24 pb-12 lg:pt-[72px]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-[1.12fr_1fr] gap-10 items-center">
     <div class="reveal">
       <div class="inline-flex items-center gap-2 mono text-[.68rem] tracking-[.16em] uppercase px-3 py-1.5 rounded-full border border-[rgba(255,45,155,.3)] bg-[rgba(255,45,155,.07)] text-pink-soft">
@@ -871,7 +868,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
         <a href="https://www.linkedin.com/in/shreyashetty2" target="_blank" rel="noopener" class="hover:text-cyan transition-colors"><i class="fa-brands fa-linkedin text-pink mr-1.5"></i>LinkedIn ↗</a>
         <a href="https://github.com/shreyashetty2" target="_blank" rel="noopener" class="hover:text-cyan transition-colors"><i class="fa-brands fa-github text-pink mr-1.5"></i>GitHub ↗</a>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 mt-6 max-w-xl">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5 max-w-2xl hero-kpis">
         <div class="kpi"><div class="v" data-count="159" data-prefix="$" data-suffix="M">$159M</div><div class="l">Sourcing spend led</div></div>
         <div class="kpi"><div class="v" data-count="9.2" data-prefix="$" data-suffix="M" data-dec="1">$9.2M</div><div class="l">Savings delivered</div></div>
         <div class="kpi"><div class="v" data-count="70" data-suffix="+">70+</div><div class="l">Projects led</div></div>
