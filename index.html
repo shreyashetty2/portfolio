@@ -991,15 +991,16 @@ details.log[open] .log-list { animation: logIn .4s ease; }
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="mtile"><div class="v">TD Bank</div><div class="l">Industry partner</div></div>
                 <div class="mtile"><div class="v">88%</div><div class="l">Treated buyers who never used the coupon</div></div>
-                <div class="mtile"><div class="v">72.9%</div><div class="l">"Sure things" flagged correctly (top fifth)</div></div>
-                <div class="mtile"><div class="v">33/33</div><div class="l">Live chat eval questions passed</div></div>
+                <div class="mtile"><div class="v">73%</div><div class="l">"Sure things" top fifth correct · 54% base</div></div>
+                <div class="mtile"><div class="v">+2/100</div><div class="l">Extra buyers per 100 mailed (−0.6 to +4.5)</div></div>
               </div>
             </div>
             <div>
               <div class="col-head glow-cyan mb-3">▸ Technical Infrastructure</div>
               <ul class="pipe">
                 <li>Led <em>Model 3</em>: X-learner uplift model, chosen from 5 causal learners, with propensity-weighted Qini evaluation</li>
-                <li>Built the <em>Decision Lab</em>: Streamlit app with a Gemini chat grounded in model outputs, hosted on Cloud Run</li>
+                <li>Built the 6-page <em>Decision Lab</em>: dashboards plus a Gemini chat where code computes every number, hosted on Cloud Run</li>
+                <li>Chat validated on <em>39</em> benchmark questions; 4 production releases in the final stretch</li>
                 <li>AI agents run the modeling lifecycle: data → features → models → evaluation</li>
                 <li>dunnhumby data: 2.6M transactions · 2,500 households · 30 campaigns</li>
               </ul>
@@ -2102,12 +2103,13 @@ details.log[open] .log-list { animation: logIn .4s ease; }
       cat: 'ai', icon: 'fa-bullseye', wide: true,
       title: 'Agentic AI Marketing Decision Lab', sub: 'Data Science Capstone with TD Bank · ENGI E4800',
       org: 'Columbia University × TD Bank · team of 5', date: 'Sep – Dec 2026',
-      role: 'Led Model 3 (true incremental uplift) end to end; built the Decision Lab app and its Gemini chat, hosted on Cloud Run; built Feature Agent 2B',
-      metric: '26% → 9%', metricLbl: 'incremental lift, low- vs. heavy-spend households: campaigns over-target people who would buy anyway',
+      role: 'Led Model 3 (true incremental uplift) end to end; built and shipped the 6-page Decision Lab and its Gemini chat on Cloud Run; ran weekly sponsor demos and progress reports (weeks 8–12)',
+      metric: '+2 / 100', metricLbl: 'extra buyers per 100 households mailed (range −0.6 to +4.5), reported with its uncertainty instead of oversold',
       impact: [
         'Completed end-to-end decision-support system: AI agents run the modeling lifecycle (data → features → models → evaluation), and a hosted Decision Lab lets marketers compare campaigns, test what-if budgets and ask questions in plain English.',
-        'Decision Lab chat (Gemini on Vertex AI) answers only from numbers the models already computed, so the same question always gives the same numbers; it tells marketers who to target and who to avoid for a new campaign.',
-        'Uplift finding: campaigns favor the heaviest, most loyal spenders, but low and moderate spenders respond most to being mailed. 88% of treated buyers bought the product without ever redeeming the coupon.',
+        'Decision Lab chat (Gemini on Vertex AI) picks which analysis to run from a fixed menu, and tested code computes every number, so it cannot invent figures. It tells marketers who to target and who to avoid, and says plainly when the data cannot answer a question.',
+        'Every model is benchmarked against a simple rule before approval, and each result carries a trust verdict (approved, or needs human review) with a one-line caveat.',
+        'Uplift finding: campaigns favor the heaviest, most loyal spenders, who mostly buy anyway. 88% of treated buyers bought the product without ever redeeming the coupon.',
         'Framed honestly: uplift that adjusts for observed confounders (targeting is non-random), not a randomized causal estimate, and reported with an E-value sensitivity check.'
       ],
       tech: [
@@ -2115,9 +2117,9 @@ details.log[open] .log-list { animation: logIn .4s ease; }
         'Compared 5 causal learners head to head (T-learner, propensity-weighted T, X-learner, doubly-robust/AIPW, entropy balancing) → adopted the X-learner, which corrects for a 12:1 treated-to-control imbalance',
         'Propensity-weighted, within-campaign Qini evaluation with locked hold-out campaigns',
         'Confounder filter drops purchases driven by in-store displays and mailers (36.8M promo rows)',
-        '"Sure things" classifier flags likely-wasted sends: its top fifth is right 72.9% of the time vs. a 53.8% base rate',
-        'Multi-page Streamlit Decision Lab: Compare Campaigns with expected revenue, Campaign Uplift with 15+ filters and six tabs, side chat on every page',
-        'Hosted on Cloud Run behind Google sign-in with data synced from Cloud Storage; 33-question live chat eval passes, 108 tests',
+        '"Sure things" classifier flags likely-wasted sends (AUC 0.675): its top fifth is right 73% of the time vs. a 54% base rate',
+        '6-page Streamlit Decision Lab: interactive dashboards for redemption, spend and uplift, Compare Campaigns with expected revenue, Campaign Uplift with 15+ filters, side chat on every page',
+        'Hosted on Cloud Run behind Google sign-in with automated data sync from Cloud Storage; chat validated on 39 benchmark questions, 108 tests',
         'Feature Agent 2B: leakage-checked per-model training tables generated from one YAML spec',
         'Evaluation Agent escalates to human review when no rule covers a result instead of guessing'
       ],
@@ -2614,7 +2616,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
     { key: 'build', label: 'Build & Design', color: '#c77dff', glow: 'rgba(199,125,255,.9)' }
   ];
   const CAREER = [
-    { id: 'E1', target: 'exp-td', title: 'Capstone Researcher — Agentic AI Marketing Decision Lab', org: 'TD Bank × Columbia', date: 'Sep – Dec 2026', metric: '26%→9%', metricLbl: 'uplift, low- vs. heavy-spend households · Decision Lab on Cloud Run' },
+    { id: 'E1', target: 'exp-td', title: 'Capstone Researcher — Agentic AI Marketing Decision Lab', org: 'TD Bank × Columbia', date: 'Sep – Dec 2026', metric: '+2/100', metricLbl: 'extra buyers per 100 mailed · 6-page Decision Lab on Cloud Run' },
     { id: 'E2', target: 'exp-acs', title: 'Data Science Intern — Predictive Analytics', org: 'ACS', date: 'Jun – Aug 2026', metric: '0.804', metricLbl: 'ROC-AUC on 178K+ cases, beating the production benchmark' },
     { id: 'E3', target: 'exp-gep', title: 'Senior Analyst — Global Delivery', org: 'GEP Worldwide', date: 'Aug 2023 – Jul 2025', metric: '$159M', metricLbl: 'strategic sourcing spend · $9.2M saved' },
     { id: 'E4', target: 'exp-gep-intern', title: 'Data Analyst Intern', org: 'GEP Worldwide', date: 'Feb – Jul 2023', metric: '$35M', metricLbl: 'spend benchmarked across 160+ contracts' }
