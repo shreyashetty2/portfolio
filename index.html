@@ -728,6 +728,30 @@ details.log[open] .log-list { animation: logIn .4s ease; }
   .tline { opacity: 1; transform: none; }
 }
 </style>
+<!-- Google Analytics (GA4): paste the Measurement ID ("G-XXXXXXXXXX") below to turn tracking on -->
+<script>
+  window.GA_ID = '';
+  if (window.GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', window.GA_ID);
+    // one event per click on any link, button or tile, labelled by its text
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('a, button, [role="button"], .tile, #projGrid > *');
+      if (!el) return;
+      const label = (el.dataset.ga || el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 90);
+      const section = el.closest('section')?.id || 'nav';
+      gtag('event', el.dataset.ga && el.dataset.ga.startsWith('resume') ? 'resume_open' : 'ui_click', {
+        label, section, link_url: el.getAttribute('href') || ''
+      });
+    }, { capture: true });
+  }
+</script>
 </head>
 <body>
 
@@ -819,44 +843,45 @@ details.log[open] .log-list { animation: logIn .4s ease; }
 <main>
 
 <!-- ================= HERO ================= -->
-<section id="hero" class="min-h-screen flex items-center pt-32 pb-16 xl:pt-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-[1.12fr_1fr] gap-12 items-center">
+<section id="hero" class="flex pt-24 pb-12 lg:pt-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-[1.12fr_1fr] gap-10 items-center">
     <div class="reveal">
       <div class="inline-flex items-center gap-2 mono text-[.68rem] tracking-[.16em] uppercase px-3 py-1.5 rounded-full border border-[rgba(255,45,155,.3)] bg-[rgba(255,45,155,.07)] text-pink-soft">
         <span class="pulse-dot" style="background:var(--pink);box-shadow:0 0 10px var(--pink)"></span>
         MS Data Science · Columbia University
       </div>
-      <h1 class="hero-name mt-6">Shreya<br><span class="grad-text">Shetty</span></h1>
-      <div class="flex flex-wrap items-center gap-2 mt-6" id="roles">
+      <h1 class="hero-name mt-5">Shreya<br><span class="grad-text">Shetty</span></h1>
+      <div class="flex flex-wrap items-center gap-2 mt-5" id="roles">
         <span class="role-pill">Data Scientist</span>
         <span class="role-pill">ML Engineer</span>
         <span class="role-pill">Consultant</span>
         <span class="role-pill">Analyst</span>
       </div>
-      <p class="hero-bio mt-6">
+      <p class="hero-bio mt-5">
         Bridging <span class="glow-pink">data science</span>, <span class="glow-cyan">business strategy</span>, and machine learning — from leading <span class="gold font-bold">$159M</span> strategic sourcing projects at <strong>GEP</strong> to building explainable ML for child-risk prediction at <strong>ACS</strong> and agentic AI for marketing decisions in research with <strong>TD Bank</strong>. I build intelligent pipelines that turn complex data into real decisions.
       </p>
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 mt-7 max-w-xl">
-        <div class="kpi"><div class="v" data-count="159" data-prefix="$" data-suffix="M">$159M</div><div class="l">Sourcing spend led</div></div>
-        <div class="kpi"><div class="v" data-count="9.2" data-prefix="$" data-suffix="M" data-dec="1">$9.2M</div><div class="l">Savings delivered</div></div>
-        <div class="kpi"><div class="v" data-count="70" data-suffix="+">70+</div><div class="l">Projects led</div></div>
-        <div class="kpi"><div class="v" data-count="2" data-suffix="×">2×</div><div class="l">IEEE publications</div></div>
-      </div>
-      <div class="flex flex-wrap gap-3 mt-8">
+      <div class="flex flex-wrap gap-3 mt-6">
         <a href="#projects" class="btn-glow"><i class="fa-solid fa-wand-magic-sparkles"></i> View Projects</a>
         <a href="#contact" class="btn-ghost"><i class="fa-regular fa-paper-plane"></i> Get In Touch</a>
+        <a href="assets/Shreya_Shetty_Resume.pdf" target="_blank" rel="noopener" class="btn-ghost" data-ga="resume_hero"><i class="fa-regular fa-file-lines"></i> Resume</a>
       </div>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-7 mono text-[.72rem] text-[#a993bd]">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 mono text-[.72rem] text-[#a993bd]">
         <span><i class="fa-solid fa-location-dot text-pink mr-1.5"></i>New York, NY</span>
         <a href="mailto:svs2148@columbia.edu" class="hover:text-cyan transition-colors"><i class="fa-regular fa-envelope text-pink mr-1.5"></i>svs2148@columbia.edu</a>
         <a href="https://www.linkedin.com/in/shreyashetty2" target="_blank" rel="noopener" class="hover:text-cyan transition-colors"><i class="fa-brands fa-linkedin text-pink mr-1.5"></i>LinkedIn ↗</a>
         <a href="https://github.com/shreyashetty2" target="_blank" rel="noopener" class="hover:text-cyan transition-colors"><i class="fa-brands fa-github text-pink mr-1.5"></i>GitHub ↗</a>
       </div>
-      <div class="term-line mt-6">&gt; model.fit(X_train, y_train)<span class="caret"></span></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 mt-6 max-w-xl">
+        <div class="kpi"><div class="v" data-count="159" data-prefix="$" data-suffix="M">$159M</div><div class="l">Sourcing spend led</div></div>
+        <div class="kpi"><div class="v" data-count="9.2" data-prefix="$" data-suffix="M" data-dec="1">$9.2M</div><div class="l">Savings delivered</div></div>
+        <div class="kpi"><div class="v" data-count="70" data-suffix="+">70+</div><div class="l">Projects led</div></div>
+        <div class="kpi"><div class="v" data-count="2" data-suffix="×">2×</div><div class="l">IEEE publications</div></div>
+      </div>
+      <div class="term-line mt-5">&gt; model.fit(X_train, y_train)<span class="caret"></span></div>
     </div>
 
     <div class="reveal" style="transition-delay:.15s">
-      <div class="wing-card tcard holo corners relative w-full max-w-[560px] mx-auto" id="wingCard">
+      <div class="wing-card tcard holo corners relative w-full max-w-[460px] mx-auto" id="wingCard">
         <div class="crosshair"></div>
         <canvas id="wingCanvas" aria-label="Data Metamorphosis Wing Canvas — a particle network shaped like butterfly wings that scatters near the cursor and reassembles" role="img"></canvas>
         <div class="hud top-4 left-5"><b>data.metamorphosis</b>(wings)</div>
@@ -895,7 +920,6 @@ details.log[open] .log-list { animation: logIn .4s ease; }
                  <img src="shreya.jpg" alt="Portrait of Shreya Shetty"> -->
             <div class="text-center">
               <div class="monogram grad-text">SS</div>
-              <div class="mono text-[.62rem] tracking-[.2em] uppercase text-[#bda6d1] mt-2">image_slot.load()</div>
             </div>
             <svg class="absolute top-5 right-5 text-pink-soft" width="26" height="26" aria-hidden="true" style="filter:drop-shadow(0 0 8px var(--pink))"><use href="#bfly"/></svg>
             <div class="absolute bottom-4 left-4 right-4 flex justify-between mono text-[.58rem] tracking-[.14em] uppercase text-[#bda6d1]">
@@ -1298,6 +1322,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
           <a href="mailto:svs2148@columbia.edu" class="btn-glow"><i class="fa-regular fa-envelope"></i> svs2148@columbia.edu</a>
           <a href="https://www.linkedin.com/in/shreyashetty2" target="_blank" rel="noopener" class="btn-ghost"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
           <a href="https://github.com/shreyashetty2" target="_blank" rel="noopener" class="btn-ghost"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="assets/Shreya_Shetty_Resume.pdf" target="_blank" rel="noopener" class="btn-ghost" data-ga="resume_contact"><i class="fa-regular fa-file-lines"></i> Resume</a>
         </div>
       </div>
     </div>
