@@ -2082,18 +2082,18 @@ details.log[open] .log-list { animation: logIn .4s ease; }
     {
       cat: 'ai', icon: 'fa-stethoscope', wide: true,
       title: 'Agentic RAG for Clinical Trial Discovery', org: 'Columbia University', date: 'Sep – Dec 2025',
-      metric: '113K+', metricLbl: 'ClinicalTrials.gov records searchable in plain language',
+      metric: '+22%', metricLbl: 'top-1 retrieval accuracy (45.7% → 55.7%) from a hybrid ranker over 146K+ clinical trials',
       impact: [
-        'Patients discover relevant trials from natural-language questions instead of keyword search.',
-        'Explainable, safety-aware answers backed by NCT-linked evidence.'
+        'Patients find relevant trials across 14 diseases from plain-language questions instead of keyword search, with the top 5 matches per query.',
+        'Explainable, safety-aware answers backed by NCT-linked evidence; an LLM safety filter blocks diagnosis or treatment advice.'
       ],
       tech: [
-        'Multi-agent RAG pipeline over 113K+ trial records',
-        'SymptomParser agent infers disease intent from noisy patient queries',
-        'DiagnosticAdvisor agent writes grounded plain-language trial summaries',
-        'Interactive Streamlit UI for end-to-end patient-facing use'
+        'Multi-agent pipeline on Cloud Run: Gemini query parser → Qdrant retriever → plain-language advisor → LLM safety filter',
+        'Hybrid ranker weighing semantic similarity, disease match and trial status: top-1 accuracy 45.7% → 55.7% and MAP@5 +11% over vector-only search',
+        'Cleaned a 419K-record ClinicalTrials.gov corpus by 65% to 146K trials (220K+ duplicates and 52K+ inactive studies removed); 384-dim MiniLM embeddings indexed in Qdrant',
+        'SymptomParser agent infers disease intent from noisy queries; DiagnosticAdvisor writes grounded plain-language trial summaries'
       ],
-      stack: ['Python', 'LangChain', 'RAG', 'Multi-Agent', 'Streamlit', 'NLP'],
+      stack: ['Python', 'LangChain', 'RAG', 'Multi-Agent', 'Qdrant', 'Gemini', 'Streamlit', 'Docker', 'Cloud Run'],
       links: [
         { t: 'GitHub', u: 'https://github.com/Shruti022/Healthcare-Chatbot', k: 'gh' },
         { t: 'Live Demo', u: 'https://clinical-trials-app-683022330686.us-central1.run.app/', k: 'demo' }
@@ -2114,7 +2114,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
       ],
       tech: [
         'dunnhumby Complete Journey: 2.6M transactions · 2,500 households · 30 campaigns',
-        'Compared 5 causal learners head to head (T-learner, propensity-weighted T, X-learner, doubly-robust/AIPW, entropy balancing) → adopted the X-learner, which corrects for a 12:1 treated-to-control imbalance',
+        'Compared 5 causal learners head to head (T-learner, propensity-weighted T, X-learner, doubly-robust/AIPW, entropy balancing) → adopted the X-learner, which estimates household-level effects (CATE) from counterfactual predictions and corrects for a 12:1 treated-to-control imbalance',
         'Propensity-weighted, within-campaign Qini evaluation with locked hold-out campaigns',
         'Confounder filter drops purchases driven by in-store displays and mailers (36.8M promo rows)',
         '"Sure things" classifier flags likely-wasted sends (AUC 0.675): its top fifth is right 73% of the time vs. a 54% base rate',
